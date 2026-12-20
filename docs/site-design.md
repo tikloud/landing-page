@@ -4,8 +4,9 @@
 
 A single public discovery page for **Ti Kloud**, a managed PaaS cloud provider
 based in La Réunion. It is planned for **`https://tikloud.org`** (domain
-ownership to confirm). Content is defined in [`content.fr.md`](content.fr.md)
-(primary French) and [`content.md`](content.md) (English).
+ownership to confirm). Content is defined in [`content.md`](content.md)
+(English). Final public copy must be produced and reviewed in both French and
+English before launch; this repository's design documentation stays in English.
 
 The site has no authentication, dashboard, blog, pricing calculator, search or
 customer data. The Console is a separate application at

@@ -7,7 +7,7 @@ first, then synchronize both French and English copy.
 
 | Landing-page fact | Source of truth | How to check |
 |---|---|---|
-| Ti Kloud positioning, mission, target customers | `docs/product.md` / `docs/product.fr.md` in `tikloud/tikloud` | Read current approved product docs |
+| Ti Kloud positioning, mission, target customers | `docs/product.md` in `tikloud/tikloud` | Read current approved product docs |
 | Launch status / public claims | `tikloud/tikloud` roadmap/status and product docs | Confirm product approval for any availability statement |
 | Planned services / launch catalog | `tikloud/tikloud` product docs (must list approved catalog/limits/status) | Do not invent offers/prices |
 | Pricing, plans, trials | Global product/billing docs when decided | Until then: “not announced” |
@@ -16,7 +16,7 @@ first, then synchronize both French and English copy.
 | Documentation links | `tikloud/tikloud` and target repositories | Verify URLs and anchors |
 | Contact/waitlist destination | Global product/legal decision | Must be real, monitored and privacy-reviewed |
 | Legal entity/notices/privacy | Approved legal documents | Publish bilingual pages before collecting data |
-| Language strings FR/EN | `docs/content.fr.md` and `docs/content.md` | Keep sections semantically equivalent |
+| Language strings FR/EN | English brief in `docs/content.md` + product docs | Produce and review equivalent French public copy before launch |
 
 As of 20 December 2026, verified facts for landing copy:
 

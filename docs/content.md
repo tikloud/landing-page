@@ -1,7 +1,5 @@
 # Landing page content — English
 
-[Français](content.fr.md) | **English**
-
 ## Editorial rules
 
 - French is the primary public language for La Réunion; every page/section has

@@ -1,7 +1,5 @@
 # Ti Kloud landing page
 
-**English** | [Français](README.fr.md)
-
 Public discovery website for **Ti Kloud**, a managed PaaS cloud provider based
 in La Réunion. The site introduces Ti Kloud to prospective customers and routes
 them to the Console, documentation or a real contact/waitlist destination.
@@ -20,8 +18,10 @@ them to the Console, documentation or a real contact/waitlist destination.
   - before launch: contact / join launch list (only once a real destination
     exists);
   - after launch: open `console.tikloud.org` and/or documentation.
-- Offer full **French** and **English** experiences, with French as the default
-  for the La Réunion audience.
+- Offer full **French** and **English** experiences on the implemented site,
+  with French as the default for the La Réunion audience.
+- Keep this repository's design documentation in English; the French public copy
+  is produced and reviewed alongside the English copy before launch.
 
 ## What it is not
 
@@ -35,8 +35,7 @@ them to the Console, documentation or a real contact/waitlist destination.
 
 | Document | Contents |
 |---|---|
-| [`docs/content.fr.md`](docs/content.fr.md) | French customer-facing copy brief (primary language) |
-| [`docs/content.md`](docs/content.md) | English customer-facing copy brief |
+| [`docs/content.md`](docs/content.md) | English customer-facing copy brief; final public copy must also be produced in French |
 | [`docs/site-design.md`](docs/site-design.md) | Page structure, wireframe, bilingual behavior, components, responsive/visual direction and privacy |
 | [`docs/accessibility-and-performance.md`](docs/accessibility-and-performance.md) | WCAG 2.2 AA, performance budgets, bilingual SEO/hreflang, social metadata and link checks |
 | [`docs/hosting.md`](docs/hosting.md) | Open hosting/stack decision: static site vs Topcoat + Axum, domain `tikloud.org`, bilingual URL strategy |
