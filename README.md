@@ -38,7 +38,7 @@ them to the Console, documentation or a real contact/waitlist destination.
 | [`docs/content.md`](docs/content.md) | English customer-facing copy brief; final public copy must also be produced in French |
 | [`docs/site-design.md`](docs/site-design.md) | Page structure, wireframe, bilingual behavior, components, responsive/visual direction and privacy |
 | [`docs/accessibility-and-performance.md`](docs/accessibility-and-performance.md) | WCAG 2.2 AA, performance budgets, bilingual SEO/hreflang, social metadata and link checks |
-| [`docs/hosting.md`](docs/hosting.md) | Open hosting/stack decision: static site vs Topcoat + Axum, domain `tikloud.org`, bilingual URL strategy |
+| [`docs/hosting.md`](docs/hosting.md) | Open hosting/stack decision: static site vs Topcoat web application, domain `tikloud.org`, bilingual URL strategy |
 | [`docs/maintenance.md`](docs/maintenance.md) | Sources of truth, update triggers and pre-publication checklist |
 | [`docs/decisions/0001-landing-page-scope.md`](docs/decisions/0001-landing-page-scope.md) | Decision record for Ti Kloud's discovery site |
 | [`SECURITY.md`](SECURITY.md) | Vulnerability reporting |

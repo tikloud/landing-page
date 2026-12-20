@@ -3,7 +3,7 @@
 ## Accessibility target
 
 The Ti Kloud landing page must meet **WCAG 2.2 AA** in French and English,
-whether implemented as a static site or a Topcoat + Axum page. Accessibility is
+whether implemented as a static site or a Topcoat web application. Accessibility is
 part of done, not a later polish pass.
 
 ### Structure and semantics
@@ -82,7 +82,7 @@ Content-first and fast on low-end mobile and slow connections in La Réunion.
 | INP | < 200 ms |
 | Lighthouse mobile lab | ≥ 95 performance/accessibility/best-practices/SEO (directional) |
 
-Topcoat/Axum variant: same transfer/Core Web Vitals goals apply even if
+Topcoat web application variant: same transfer/Core Web Vitals goals apply even if
 framework runtime raises JS size; measure and record before accepting.
 
 ### Implementation guidance

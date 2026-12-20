@@ -15,7 +15,7 @@ customer data. The Console is a separate application at
 Design must work equally well as:
 
 - static HTML/CSS/JS hosted on GitHub Pages or another static host, or
-- a Topcoat + Axum-rendered page.
+- a Topcoat web application page.
 
 Visual and structural choices should not depend on a framework.
 
@@ -220,5 +220,5 @@ JS if details are used; FAQ copy mirrors global docs/claims.
 - Logo/wordmark and final palette/typography.
 - URL strategy for French/English (`/fr`, `/en` vs root default).
 - Contact/waitlist backend and legal documents before launch.
-- Static vs Topcoat + Axum implementation; see [`hosting.md`](hosting.md).
+- Static vs Topcoat web application implementation; see [`hosting.md`](hosting.md).
 - Whether the launch-page includes a short product-availability table/roadmap.

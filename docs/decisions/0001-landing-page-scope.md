@@ -50,7 +50,7 @@ available. The landing page is a separate repository from the Console
 
 ## Follow-up decisions
 
-- Static vs Topcoat + Axum implementation and hosting provider.
+- Static vs Topcoat web application implementation and hosting provider.
 - Domain/DNS/TLS ownership and apex/www + `/fr`/`/en` URL scheme.
 - Final visual identity/logo/palette.
 - Contact/waitlist backend or email address.

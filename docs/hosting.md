@@ -44,7 +44,7 @@ Possible build approaches:
 **Limitations:**
 
 - Topcoat has no current static export (planned on its roadmap), so this path
-  does not use Topcoat/Axum/Toasty.
+  does not use Topcoat or Toasty.
 - GitHub Pages alone has limited custom-header/redirect control; a custom
   domain/CDN/proxy may be needed for strict security headers and apex/www
   redirects.
@@ -53,15 +53,17 @@ Possible build approaches:
 - Base-path/redirect issues if a GitHub Pages project URL is used—production
   must canonicalize to `tikloud.org`.
 
-## Option B: Topcoat + Axum server
+## Option B: Topcoat web application server
 
-**Shape:** small Rust binary serving the Ti Kloud landing page with Topcoat and
-Axum, deployed on a container/process host behind a TLS reverse proxy.
+**Shape:** small Rust binary serving the Ti Kloud landing page with **Topcoat**
+on Tokio, deployed on a container/process host behind a TLS reverse proxy. No
+Axum REST API is required for the landing page.
 
 **Advantages:**
 
-- Same Rust stack as Ti Kloud's planned Console (Tokio, Axum, Topcoat) and
-  dogfoods the framework.
+- Same **Topcoat** web-application framework as Ti Kloud's planned Console
+  (which uses Topcoat for web and Axum separately for REST API services) and
+  dogfoods Topcoat for a public web property.
 - Full control of headers, redirects, localized routes and future dynamic
   features (real contact/waitlist endpoint, product status feed).
 - Topcoat's asset pipeline/Tailwind without a Node runtime can simplify styling
@@ -80,7 +82,7 @@ Axum, deployed on a container/process host behind a TLS reverse proxy.
 
 ## Comparison
 
-| Criterion | Static site | Topcoat + Axum service |
+| Criterion | Static site | Topcoat web application |
 |---|---|---|
 | Operations | Minimal (static host/CDN) | Server/container + TLS/domain + patching |
 | Delivery performance | Excellent static CDN | Depends on host/rendering; can be fast |
@@ -96,7 +98,7 @@ Axum, deployed on a container/process host behind a TLS reverse proxy.
 Choose **static** when the site remains a single informational page without
 dynamic backend needs and minimal operations/cost is the priority.
 
-Choose **Topcoat + Axum** when dogfooding the Rust/Topcoat stack is a goal,
+Choose the **Topcoat web application** when dogfooding the Rust/Topcoat stack is a goal,
 future dynamic sections or shared layouts with the Console are likely, and the
 organization is prepared to operate another service. A future Topcoat static
 export could produce a hybrid static build if it exists and meets requirements.
@@ -106,8 +108,8 @@ export could produce a hybrid static build if it exists and meets requirements.
 1. **Static:** base-path/root-domain routing, `/fr`/`/en` generation, apex→www
    (or inverse) redirects, security headers via host/CDN, 404 behavior,
    contact-form option.
-2. **Topcoat:** pinned version, Axum composition, Tailwind/asset build without
-   Node, deployment target and health checks.
+2. **Topcoat:** pinned version, routing/assets/Tailwind build without Node,
+   deployment target and health checks.
 3. **DNS/TLS:** registrar access, DNS owner, certificate automation, HSTS,
    canonical host redirects.
 4. **Forms/privacy:** if a launch-list form is desired, choose backend/service
