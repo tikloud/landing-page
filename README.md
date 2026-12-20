@@ -1,89 +1,69 @@
-# landing-page
+# Ti Kloud landing page
 
-Public landing page for **Tikloud**: Rust software for working with OpenStack.
+**English** | [Français](README.fr.md)
+
+Public discovery website for **Ti Kloud**, a managed PaaS cloud provider based
+in La Réunion. The site introduces Ti Kloud to prospective customers and routes
+them to the Console, documentation or a real contact/waitlist destination.
 
 > **Status: design phase.** This repository contains documentation only. No
-> site code, hosting configuration, build tooling or CI exists yet, and the
-> stack/hosting choice is deliberately still open.
+> site code, framework, hosting configuration, domain, CI or deployment exists
+> yet. The static-vs-Topcoat hosting decision remains open.
 
 ## Purpose
 
-The landing page gives developers and operators a single place to:
+- Explain Ti Kloud in customer language: managed PaaS, based in La Réunion,
+  French-first and bilingual.
+- Present the planned customer benefits and PaaS experience without making
+  unverified product, pricing, SLA, certification or availability claims.
+- Provide a clear, honest call to action for the current launch stage:
+  - before launch: contact / join launch list (only once a real destination
+    exists);
+  - after launch: open `console.tikloud.org` and/or documentation.
+- Offer full **French** and **English** experiences, with French as the default
+  for the La Réunion audience.
 
-- understand what Tikloud provides;
-- find the Rust OpenStack clients and the shared foundation;
-- copy a working dependency snippet;
-- learn which OpenStack services are supported;
-- discover the planned console and its design status;
-- reach the organization documentation and source repositories.
+## What it is not
 
-It is a concise discovery page, not a documentation portal. Detailed content
-stays in the source repositories and is linked rather than duplicated.
-
-## Audience
-
-- Rust developers integrating OpenStack APIs.
-- Platform/operator teams evaluating a Rust-native OpenStack toolchain.
-- Contributors looking for repositories, architecture and documentation.
-
-## Planned page
-
-A single responsive page with these sections:
-
-1. Hero and primary calls to action
-2. Why Tikloud
-3. Supported clients and service versions
-4. Quick-start dependency example
-5. Architecture overview
-6. Console design teaser
-7. Documentation and community links
-8. Legal and trademark footer
-
-The page does not include analytics, tracking pixels or cookie banners by
-default.
+- It is not a developer SDK page: the Rust OpenStack clients are internal
+  platform foundation, not the Ti Kloud product story.
+- It is not the Console and does not require login.
+- It does not expose customer data, platform internals or unverified claims.
+- It does not claim official OpenStack affiliation.
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [`docs/content.md`](docs/content.md) | Section-by-section copy outline, calls to action and source-of-truth rules |
-| [`docs/site-design.md`](docs/site-design.md) | Information architecture, wireframe, components, responsive behavior and visual direction |
-| [`docs/accessibility-and-performance.md`](docs/accessibility-and-performance.md) | Accessibility, performance, SEO and social metadata requirements |
-| [`docs/hosting.md`](docs/hosting.md) | Open hosting/stack decision: static GitHub Pages vs Topcoat + Axum server |
-| [`docs/maintenance.md`](docs/maintenance.md) | What triggers content updates and where facts come from |
-| [`docs/decisions/0001-landing-page-scope.md`](docs/decisions/0001-landing-page-scope.md) | Decision record for the documentation-only first phase |
+| [`docs/content.fr.md`](docs/content.fr.md) | French customer-facing copy brief (primary language) |
+| [`docs/content.md`](docs/content.md) | English customer-facing copy brief |
+| [`docs/site-design.md`](docs/site-design.md) | Page structure, wireframe, bilingual behavior, components, responsive/visual direction and privacy |
+| [`docs/accessibility-and-performance.md`](docs/accessibility-and-performance.md) | WCAG 2.2 AA, performance budgets, bilingual SEO/hreflang, social metadata and link checks |
+| [`docs/hosting.md`](docs/hosting.md) | Open hosting/stack decision: static site vs Topcoat + Axum, domain `tikloud.org`, bilingual URL strategy |
+| [`docs/maintenance.md`](docs/maintenance.md) | Sources of truth, update triggers and pre-publication checklist |
+| [`docs/decisions/0001-landing-page-scope.md`](docs/decisions/0001-landing-page-scope.md) | Decision record for Ti Kloud's discovery site |
 | [`SECURITY.md`](SECURITY.md) | Vulnerability reporting |
 
-## Relationship to other repositories
+## Related repositories
 
 | Repository | Relationship |
 |---|---|
-| [`tikloud/tikloud`](https://github.com/tikloud/tikloud) | Main organization documentation: repository catalog, architecture, versions, automation and roadmap |
-| [`tikloud/console`](https://github.com/tikloud/console) | Canonical console design documentation |
-| [`tikloud/openstack-rust`](https://github.com/tikloud/openstack-rust) | Shared core, service/version manifests and generator tooling |
-| `tikloud/openstack-*-rs` | Service client repositories linked from the supported-clients section |
-
-The landing page links to these repositories. It does not become their source
-of truth.
+| [`tikloud/tikloud`](https://github.com/tikloud/tikloud) | Global Ti Kloud product/platform/tenancy/security docs and source of truth for public product facts |
+| [`tikloud/console`](https://github.com/tikloud/console) | Canonical design for the customer Console at `console.tikloud.org` |
+| [`tikloud/openstack-*`](https://github.com/tikloud) | Internal Rust OpenStack client foundation; technical docs, linked from developer docs rather than sold as the product |
 
 ## Not included yet
 
 - HTML, CSS, JavaScript or Rust site code
-- Framework selection such as Topcoat or a static-site generator
-- Images, fonts, logos or diagrams
-- GitHub Pages, custom-domain or server deployment configuration
-- GitHub Actions, Dependabot or branch-protection setup
+- Logos, images, fonts or illustrations
+- Domain/DNS, GitHub Pages or server deployment configuration
+- Contact/waitlist endpoint, analytics or email provider
+- CI, Dependabot or branch protection
 
-Those follow once the [hosting decision](docs/hosting.md) is made.
-
-## Suggested next step
-
-Review the content and design documents, choose the static-vs-server hosting
-path, then build the smallest accessible version of the single page and verify
-its links and content against the maintenance checklist.
+Those follow after product facts, copy and the [hosting decision](docs/hosting.md)
+are approved.
 
 ## License
 
 Apache-2.0. OpenStack is a registered trademark of the OpenInfra Foundation.
-Tikloud is an independent organization and is not an official OpenStack
-project.
+Ti Kloud is an independent project and is not an official OpenStack project.

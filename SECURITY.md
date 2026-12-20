@@ -2,35 +2,37 @@
 
 ## Reporting a vulnerability
 
-Do not open a public issue for a suspected security vulnerability. Use GitHub's
-private vulnerability reporting for this repository if enabled, or contact the
-Tikloud maintainers privately through the organization.
+Do not open a public issue for a suspected security vulnerability in the Ti
+Kloud landing page. Use GitHub's private vulnerability reporting for this
+repository if enabled, or contact the Ti Kloud maintainers privately through
+the `tikloud` organization.
 
 Include:
 
-- affected component, commit or published site state;
-- reproduction steps or a proof of concept;
-- potential impact (for example malicious content injection, broken TLS or a
-  compromised deployment dependency).
+- affected component/commit or published site state;
+- reproduction steps or proof of concept;
+- potential impact (for example malicious content injection, compromised
+  deployment dependency, contact-data exposure or broken TLS/domain security).
 
-Do not include real credentials, tokens or private user data.
+Do not include real customer/contact data, credentials or tokens.
 
 ## Scope
 
-This repository currently contains design documentation only. Once the landing
-page is implemented, security-sensitive areas include:
+This repository currently contains design documentation for the Ti Kloud
+public landing page. Once implemented, security-sensitive areas include:
 
-- the build and deployment supply chain;
-- external link and content integrity;
-- avoiding tracking, third-party scripts and unnecessary data collection;
-- secure configuration of a custom domain/TLS/hosting;
-- if a Rust server variant is chosen, its runtime dependencies and deployment.
+- the build/deployment supply chain and domain/TLS/DNS configuration;
+- contact/waitlist form handling, spam protection, consent and data retention;
+- external link/content integrity and avoiding injected third-party scripts;
+- privacy: no analytics/tracking or unnecessary data collection by default.
 
-See [`docs/hosting.md`](docs/hosting.md) and
-[`docs/accessibility-and-performance.md`](docs/accessibility-and-performance.md)
-for privacy and performance constraints.
+Hosting/privacy constraints are documented in
+[`docs/hosting.md`](docs/hosting.md) and
+[`docs/accessibility-and-performance.md`](docs/accessibility-and-performance.md).
+Product security goals are in
+[`tikloud/tikloud`](https://github.com/tikloud/tikloud/blob/main/docs/security-compliance.md).
 
 ## Supported versions
 
-Before implementation there are no released site versions. After launch,
-security fixes apply to the currently deployed site and its source on `main`.
+No executable site release exists yet. After launch, fixes apply to the
+currently deployed production site and its source on `main`.

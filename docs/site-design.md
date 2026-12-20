@@ -2,211 +2,222 @@
 
 ## Scope
 
-A single public page for Tikloud. No authentication, dashboard, blog, search,
-documentation rendering or interactive demo. Content is defined in
-[`content.md`](content.md).
+A single public discovery page for **Ti Kloud**, a managed PaaS cloud provider
+based in La Réunion. It is planned for **`https://tikloud.org`** (domain
+ownership to confirm). Content is defined in [`content.fr.md`](content.fr.md)
+(primary French) and [`content.md`](content.md) (English).
 
-The design must work equally well as:
+The site has no authentication, dashboard, blog, pricing calculator, search or
+customer data. The Console is a separate application at
+`https://console.tikloud.org`.
 
-- static HTML/CSS/JS hosted on GitHub Pages, or
+Design must work equally well as:
+
+- static HTML/CSS/JS hosted on GitHub Pages or another static host, or
 - a Topcoat + Axum-rendered page.
 
-Visual and structural decisions should not depend on a particular framework.
+Visual and structural choices should not depend on a framework.
 
-## Information architecture
+## Information architecture and locales
+
+French is the default. Every section exists in French and English with
+equivalent meaning.
+
+Proposed URL strategy (finalized with hosting):
+
+- French canonical: `https://tikloud.org/fr/` (or French at `/` with
+  redirects/`hreflang` from `/en/`; pick one and use consistently).
+- English: `https://tikloud.org/en/`.
+- Root `/` redirects/serves French default with a visible language switch.
+- Language switch links to the **same section** in the other locale and updates
+  `<html lang>`, canonical and `hreflang` links.
 
 ```text
-/ (single page)
+/{locale}/ (single page)
 ├── Header
-│   ├── Brand → top
-│   ├── Section links: Clients · Console · Docs
-│   └── GitHub link
-├── #top (Hero + status strip)
-├── #why (four value cards)
-├── #clients (14 service client cards/table + docs link)
-├── #start (Cargo snippet + usage links)
-├── #architecture (layer diagram + caption)
-├── #console (design-phase teaser)
-├── #docs (documentation link grid)
-└── Footer (license, trademark, security link)
+│   ├── Brand Ti Kloud → top
+│   ├── Section links: Pourquoi · Offres/Plateforme · Console · Documentation
+│   ├── Language switch FR|EN
+│   └── CTA (launch list/contact or Open Console)
+├── #hero + pre-launch status strip
+├── #pourquoi / #why (four value cards)
+├── #offres / #platform (planned capabilities + “being defined” notice)
+├── #fonctionnement / #how (four steps)
+├── #console (design-phase panel)
+├── #documentation (docs/developer links)
+├── #faq
+├── #contact (real destination only; or contact email)
+├── Footer legal/trademark
 ```
 
-All section anchors are stable, lowercase and descriptive. External links open
-in the same tab unless there is a strong reason otherwise; if a new tab is used,
-the link must indicate it accessibly.
+Anchor IDs should be stable and locale-appropriate or shared (e.g. section IDs
+can use English keys internally while visible headings are localized). The
+language switch must preserve the current section anchor.
 
-## Text wireframe — desktop
+## Text wireframe — desktop (French shown; English mirrors it)
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│ Tikloud        Why  Clients  Console  Docs                    GitHub ↗ │
+│ Ti Kloud     Pourquoi  Offres  Console  Documentation   FR|EN  [CTA]   │
 ├────────────────────────────────────────────────────────────────────────┤
-│                                                                        │
-│  RUST FOR OPENSTACK                                                    │
-│  OpenStack tooling, built in Rust.                  [abstract motif]   │
-│  Typed Rust clients for the OpenStack APIs you run...                  │
-│  [Explore clients]  [Read the documentation]  View on GitHub ↗         │
-│                                                                        │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌───────────────┐  │
-│  │ OpenStack    │ │ 14 service   │ │ openstack-   │ │ console       │  │
-│  │ 2026.2       │ │ clients      │ │ core v2026.2 │ │ design phase  │  │
-│  └──────────────┘ └──────────────┘ └──────────────┘ └───────────────┘  │
+│  CLOUD PAAS · LA RÉUNION                                               │
+│  Le cloud PaaS, pensé et opéré depuis La Réunion.      [abstract motif]│
+│  Ti Kloud prépare une plateforme PaaS managée...                       │
+│  [Rejoindre le lancement]  [Découvrir la plateforme]                   │
+│  ⓘ Ti Kloud est en cours de préparation...                            │
 ├────────────────────────────────────────────────────────────────────────┤
-│  Why Tikloud                                                           │
+│  Pourquoi Ti Kloud                                                     │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐  │
-│  │ Typed specs  │ │ Shared core  │ │ Maintenance  │ │ Tokio stack  │  │
+│  │ Basé à       │ │ PaaS managé  │ │ Français &   │ │ Opérations   │  │
+│  │ La Réunion   │ │              │ │ anglais      │ │ lisibles     │  │
 │  └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  Clients for the services you run                                      │
-│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐          │
-│  │ Keystone   │ │ Glance     │ │ Nova       │ │ Placement  │   ...    │
-│  │ v30.0.0    │ │ v33.0.0    │ │ v34.1.0    │ │ v16.0.0    │          │
-│  └────────────┘ └────────────┘ └────────────┘ └────────────┘          │
+│  Ce que Ti Kloud prépare        [Offres en cours de définition]        │
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐  │
+│  │ Applications │ │ Bases de     │ │ Organisations│ │ Console web  │  │
+│  │ & conteneurs │ │ données      │ │ & projets    │ │              │  │
+│  └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  Start with a session and a client                                     │
-│  ┌────────────────────────────────────┐  links to auth/usage docs      │
-│  │ Cargo.toml snippet        [Copy]   │                                │
-│  └────────────────────────────────────┘                                │
+│  Comment ça marche : 1 Compte → 2 Projet → 3 Déploiement → 4 Suivi     │
 ├────────────────────────────────────────────────────────────────────────┤
-│  Small core, focused clients, one shared session                       │
-│  [Applications] → [Service clients] → [openstack-core] → [OpenStack]  │
+│  Console Ti Kloud   [Conception — pas encore disponible]               │
+│  Copy + lien vers la conception ; CTA Console seulement une fois live │
 ├────────────────────────────────────────────────────────────────────────┤
-│  A Rust-native console, in design       [Design phase badge]           │
-│  Copy + links to console docs                                          │
+│  Pour les équipes techniques — liens documentation                     │
 ├────────────────────────────────────────────────────────────────────────┤
-│  Documentation                                                         │
-│  [Main docs] [Repositories] [Support] [Architecture] [Console] ...     │
+│  Questions fréquentes                                                  │
 ├────────────────────────────────────────────────────────────────────────┤
-│  © 2026 Tikloud · Apache-2.0 · Independent project · Trademark notice  │
+│  Contact / liste de lancement (si destination réelle)                  │
+├────────────────────────────────────────────────────────────────────────┤
+│  © 2026 Ti Kloud · Indépendant · OpenStack marque déposée · Légal      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Visual direction
 
-- **Mood:** calm, technical, infrastructure-grade; clear hierarchy over
-  decoration.
-- **Palette:** a neutral dark/light surface system with one primary accent
-  (suggested: a cool teal/blue) and semantic success/warning/neutral colors.
-  Ensure status badges are distinguishable without color.
-- **Typography:** one high-quality sans-serif for UI/headings and one monospace
-  for code and version labels. Prefer locally hosted, subsetted fonts or system
-  fonts; no blocking third-party font requests by default.
-- **Code blocks:** dark surface independent of page theme, monospace, syntax
-  highlighting optional and accessible, copy button with visible focus and
-  live confirmation.
-- **Cards:** subtle borders/surfaces, modest radius, no heavy shadows. Service
-  cards carry name, crate, release tag and an external-link affordance.
-- **Diagram:** simple inline SVG/HTML with text labels; never text baked into a
-  raster image alone.
-- **Motion:** minimal and functional (focus, menu, copy confirmation). Respect
-  `prefers-reduced-motion`.
-- **Icons:** optional, inline SVG with accessible names or hidden decoration.
-  Avoid an icon library dependency for a handful of glyphs.
+- **Mood:** regional, trustworthy, modern infrastructure; calm and concrete, not
+  “crypto-sovereignty” or generic sci-fi.
+- **Palette:** neutral surfaces + one distinctive primary accent (ocean/teal or
+  lagoon blue suited to La Réunion), clear semantic colors for status/warnings.
+  Verify contrast in both languages/components.
+- **Typography:** high-quality sans-serif for headings/UI and optional
+  monospace for technical labels. System fonts first; locally hosted subset
+  fonts only if needed, avoiding third-party requests.
+- **Imagery:** abstract topographic/ocean/network motifs in CSS/SVG rather than
+  stock photos of servers or fake dashboards. No fake Console screenshots.
+- **Cards:** simple borders/surfaces, generous spacing, clear hierarchy. Mark
+  planned capabilities with text, not color alone.
+- **Language switch:** compact `FR | EN` treatment; active locale indicated
+  semantically (`aria-current`) and visually not by color alone.
+- **Motion:** minimal; respect `prefers-reduced-motion`.
+- **Icons:** small inline SVG, decorative or accessibly labeled; avoid an icon
+  font/library dependency.
 
-A small custom design token set (CSS custom properties) should keep colors,
-spacing, radii and typography consistent across static and server-rendered
-implementations.
+CSS custom properties define colors, spacing, radii, typography and max widths
+for consistency across static or Topcoat implementations.
 
 ## Layout and responsive behavior
 
 | Viewport | Layout |
 |---|---|
-| Wide desktop (≥1200px) | Centered 1120–1200px content width; hero in two columns or single column with background motif; client grid 4 columns |
-| Desktop/tablet (768–1199px) | Content gutters 24px; client grid 3 or 2 columns; navigation remains horizontal if it fits |
-| Mobile (<768px) | Single column; 16–20px gutters; client cards 1 column; menu collapses behind a button; taps ≥44px |
+| Wide desktop (≥1200px) | Content width 1120–1200px; hero two-column or centered with decorative motif; value/offer cards 4 columns |
+| Desktop/tablet (768–1199px) | 24px gutters; cards 2–3 columns; header may compress |
+| Mobile (<768px) | Single column; 16–20px gutters; cards 1 column; menu button; language switch visible; taps ≥44px |
 
 Rules:
 
-- No horizontal scrolling at 320px width.
-- Text remains legible at 200% zoom without loss of content or function.
-- The architecture diagram stacks vertically on narrow screens and has an
-  equivalent ordered list.
-- The hero's visual motif is decorative and hidden from assistive technology.
+- No horizontal scrolling at 320px.
+- Content usable at 200% zoom without loss.
+- French text expansion (typically longer than English) must fit buttons, nav
+  and cards without truncating meaning.
+- The hero motif is decorative (`aria-hidden`) and hidden on narrow screens if
+  it harms readability.
+- Sticky header optional; account for anchor offset via `scroll-margin-top`.
 
 ## Components
 
 ### Header/navigation
 
-- Sticky header optional; if sticky, keep it compact and ensure anchor targets
-  account for its height via `scroll-margin-top`.
-- Brand text/logo links to top.
-- Section links reflect the current section visually if scroll-spy is added; do
-  not rely on color alone.
-- Mobile menu button has `aria-expanded`, `aria-controls`, visible focus and
-  Escape-to-close behavior; navigation remains usable without JavaScript via a
-  simple details/fallback approach or visible links.
+- Brand links to top/home in current locale.
+- Section links; mobile menu toggles with `aria-expanded`/`aria-controls`,
+  Escape-to-close, focus management and a no-JS fallback.
+- Language switch preserves current section and query/fragment where possible.
+- Primary CTA changes by launch stage; pre-launch CTA only appears when a real
+  contact/waitlist destination exists. After launch, `Ouvrir la console` /
+  `Open the Console` goes to `https://console.tikloud.org`.
 
-### Status strip
+### Hero and status strip
 
-Four small fact blocks under the hero. Each displays a value and label; links
-are optional. Values must match [`maintenance.md`](maintenance.md).
+- Clear eyebrow (`Cloud PaaS · La Réunion`), H1, concise supporting paragraph,
+  two CTAs.
+- Pre-launch status banner is persistent, text-based, localized and not
+  dismissible into invisibility across sessions unless product decides.
+- No fake metrics/social proof.
 
-### Value cards
+### Value cards and planned offerings
 
-Icon/illustration optional, title, 2–3 lines, single link. Equal height in a
-grid but content order defines DOM order.
+- Text labels + short copy, equal-height grid with DOM order matching reading
+  order.
+- Offerings section carries the localized “being defined” notice adjacent to
+  cards, not hidden in a footnote.
+- No pricing cards/amounts until pricing is approved and published in global
+  docs.
 
-### Client grid/table
+### Steps/how it works
 
-- Each card links its heading to the GitHub repository; external-link
-  indicator is visual and available to assistive tech.
-- Version badge is text (`v34.1.0`), not color-only.
-- Optional compact table on wide screens if it improves scanability; on mobile
-  it becomes cards or a scrollable region with an accessible label.
-- Keep the 14 clients in a deterministic order matching the organization docs.
-- If filtering is added later, it must be keyboard operable and announce result
-  counts; not required initially.
+Ordered list with semantic `<ol>`, concise steps, works without CSS/JS.
 
-### Code block
+### Console panel
 
-- Copy button copies exactly the displayed Cargo snippet.
-- After copying, announce `Copied` through an `aria-live="polite"` status for
-  ~2 seconds; keyboard focus remains on the button.
-- If JavaScript is unavailable, the snippet is still selectable text.
-- Do not hardcode a syntax highlighter that hides raw text from copy.
+- Clearly marked design phase (`Conception — pas encore disponible` /
+  `Design phase — not available yet`) until Console is live.
+- Links to Console design docs; no disabled fake “Sign in” button.
 
-### Architecture diagram
+### FAQ
 
-- Use semantic text or an inline SVG with `<title>`/`<desc>` and a textual
-  caption/ordered list fallback.
-- Not interactive in the first version.
+Native `<details>/<summary>` or accessible accordion; content readable without
+JS if details are used; FAQ copy mirrors global docs/claims.
 
-### Console teaser
+### Contact / launch list
 
-- Visually distinct panel/badge marking design phase.
-- No disabled "Launch console" button that implies a product exists; use links
-  to design docs instead.
+- Do not render the form until backend endpoint, spam protection, privacy
+  notice/consent and data retention exist.
+- If only a contact email is available, show it (mailto with obfuscation
+  balanced against accessibility) instead of a form.
+- Success/error messages localized and accessible (`aria-live`).
 
 ### Footer
 
-- Legal text, organization links and security link.
-- No newsletter or chat integrations.
+- Copyright, independence/trademark notice, legal/privacy links (real pages or
+  sections published before go-live), docs link.
+- No newsletter/chat widgets/third-party trackers initially.
 
 ## Page states and behavior
 
-- **JavaScript disabled:** all content, links, anchors and the code snippet
-  remain usable. Only enhancements such as copy button feedback and an
-  animated mobile menu may degrade.
-- **Slow font/asset load:** system font fallback prevents invisible text
-  (`font-display: swap` or equivalent).
-- **Offline/error:** with static hosting there is no app-specific error state;
-  server-rendered variant should provide a simple 404 page if routes can 404.
-- **No dark-mode toggle required** initially, but tokens should be compatible
-  with `prefers-color-scheme` if introduced; contrast must be verified for both
-  themes.
+- **JavaScript disabled:** content, anchors, language switch and FAQ remain
+  usable; only mobile menu enhancement/copy feedback may degrade.
+- **Fonts/assets slow:** system fallback prevents invisible text.
+- **Pre-launch vs post-launch:** content and CTA variants deployed together in
+  both languages; no stale CTA after Console opens.
+- **Error/404:** static host default/404 page acceptable; server variant
+  provides localized 404 if routes can fail.
+- **Theme:** light mode default; dark mode optional later via tokens and
+  `prefers-color-scheme`, contrast verified both.
 
 ## Privacy
 
 - No analytics, advertising pixels, session recording, fingerprinting or
-  third-party embeds in the initial site.
-- No cookie banner is needed because no non-essential cookies are set.
-- External links go directly to GitHub or documentation; no URL tracking
-  parameters are added by the site.
+  third-party embeds initially.
+- No non-essential cookies; no cookie banner needed while only essential
+  storage is used.
+- Contact/list form (when added) collects minimal data with bilingual privacy
+  notice and documented retention.
+- External links go directly to GitHub/Console/docs without tracking parameters.
 
 ## Open design questions
 
-- Final logo/wordmark or text-only brand treatment.
-- Palette and typeface choices after a visual design pass.
-- Whether client section is cards or a table on desktop.
-- Whether architecture diagram is inline HTML/CSS or SVG.
-- Static export vs Topcoat server implementation; see [`hosting.md`](hosting.md).
+- Logo/wordmark and final palette/typography.
+- URL strategy for French/English (`/fr`, `/en` vs root default).
+- Contact/waitlist backend and legal documents before launch.
+- Static vs Topcoat + Axum implementation; see [`hosting.md`](hosting.md).
+- Whether the launch-page includes a short product-availability table/roadmap.

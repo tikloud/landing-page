@@ -1,57 +1,58 @@
-# ADR 0001: Landing page scope and documentation-first phase
+# ADR 0001: Ti Kloud landing page scope
 
-- **Status:** Accepted
+- **Status:** Accepted (supersedes earlier SDK-focused landing scope)
 - **Date:** 2026-12-20
 
 ## Context
 
-Tikloud needs a public landing page to introduce its Rust OpenStack clients,
-shared foundation and planned console. Two technology paths are plausible:
+Ti Kloud is a managed **PaaS cloud provider based in La Réunion**. Its public
+landing page should help prospective customers discover the project, understand
+the planned PaaS offering and reach the Console, documentation or contact
+channel. Earlier landing-page design was centered on the Rust OpenStack SDK
+repositories; that is internal platform foundation, not the public product
+story.
 
-1. a static site hosted on GitHub Pages, which has minimal operational cost;
-2. a Topcoat + Axum Rust service, which matches the planned console stack but
-   requires a server/domain and adds operational scope.
-
-Topcoat is early-stage and does not currently provide static export (it is on
-its roadmap). Choosing a stack before the content, accessibility, performance
-and maintenance needs are written down would risk rework.
+French is the primary language for the La Réunion audience, with English
+available. The landing page is a separate repository from the Console
+(`console.tikloud.org`) and global docs (`tikloud/tikloud`).
 
 ## Decision
 
-1. Create `tikloud/landing-page` as a public Apache-2.0 repository.
-2. In the first phase, include **documentation only**: content outline, site
-   design, accessibility/performance requirements, hosting options, maintenance
-   rules and this decision record.
-3. Define the product as a **single public landing page** with no
-   authentication, dynamic backend requirements, analytics or lead capture.
-4. Leave the implementation stack and hosting decision explicitly open until
-   the criteria in [`hosting.md`](../hosting.md) are reviewed.
-5. Treat these sources as canonical:
-   - versions and service metadata: `tikloud/openstack-rust`;
-   - organization/architecture/service scope: `tikloud/tikloud`;
-   - console status and design: `tikloud/console`.
-6. Do not add site code, CI, Dependabot, Pages configuration or deployment
-   artifacts in this phase.
+1. Create `tikloud/landing-page` for the public discovery site, intended for
+   `https://tikloud.org` (domain to confirm).
+2. Target prospective Ti Kloud customers, not SDK consumers; position Ti Kloud
+   as managed PaaS based in La Réunion.
+3. Make the page **bilingual French/English with French default**, including
+   content, metadata, FAQs, CTAs and legal notices.
+4. Keep the first phase **design documentation only**: no site code, framework,
+   images, CI or hosting configuration yet.
+5. Treat the exact launch catalog, pricing, SLAs, certifications, legal entity
+   and contact/waitlist destination as open decisions. Public copy must mark
+   planned capabilities and pre-launch status honestly.
+6. Leave static-vs-Topcoat hosting open until the criteria in
+   [`hosting.md`](../hosting.md) are reviewed; choose URL/locale and domain
+   strategy before implementation.
+7. Source product facts from `tikloud/tikloud`, Console status from
+   `tikloud/console`, and never publish unverified claims.
 
 ## Consequences
 
-- The content and requirements can be reviewed before committing to static or
-  server-rendered tooling.
-- The repository stays lightweight and has no runtime or dependency surface yet.
-- Implementation is blocked on a hosting/stack decision; the next concrete step
-  is to review the two options and, if Topcoat is desired, run a small spike.
-- Facts on the future page may become stale between releases; the maintenance
-  checklist defines the required synchronization points.
-- If a static site is chosen, the page will not use Topcoat/Axum/Toasty despite
-  the organization's broader Rust stack; this is an accepted trade-off for a
-  single informational page.
-- If Topcoat + Axum is chosen, the project takes on hosting/security/patching
-  responsibilities and cannot be hosted directly on GitHub Pages.
+- Landing copy/design aligns with the managed PaaS product direction and
+  La Réunion audience.
+- Bilingual maintenance and claim verification become part of every public
+  change.
+- The site does not use Horizon/OpenStack terminology or SDK repository cards as
+  its main story.
+- Pre-launch CTA cannot go live until a real contact/waitlist destination (or
+  live Console) exists; no fake forms.
+- Implementation/hosting/domain ownership remain open and must be resolved
+  before coding.
 
 ## Follow-up decisions
 
-- Static vs Topcoat + Axum implementation.
-- Static generator/build tooling (if static).
-- Hosting target and custom domain.
-- Visual identity (logo/wordmark, palette, typography).
-- CI, Dependabot and branch protection once implementation files exist.
+- Static vs Topcoat + Axum implementation and hosting provider.
+- Domain/DNS/TLS ownership and apex/www + `/fr`/`/en` URL scheme.
+- Final visual identity/logo/palette.
+- Contact/waitlist backend or email address.
+- Legal entity, legal notice and privacy policy before collecting data.
+- Launch catalog/pricing content once approved globally.

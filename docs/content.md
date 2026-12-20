@@ -1,272 +1,230 @@
-# Landing page content
+# Landing page content — English
+
+[Français](content.fr.md) | **English**
 
 ## Editorial rules
 
-- Write for Rust developers and OpenStack operators: concrete, technical and
-  concise.
-- State what exists today separately from what is planned. The console is
-  **design phase** and must never be presented as shipped.
-- Do not claim production readiness, performance numbers, customer adoption or
-  comprehensive conformance without evidence linked from the source
-  repositories.
-- Prefer links over duplicated prose. Service usage details belong in client
-  READMEs; organization details belong in `tikloud/tikloud`.
-- Check every version, link and status against its source of truth before
-  publishing. The maintenance rules are in [`maintenance.md`](maintenance.md).
-- Use sentence case for headings and buttons. Avoid hype and exclamation marks.
-- Use "OpenStack" accurately: Tikloud is independent and not an official
-  OpenStack project.
-
-The copy below is a writing brief, not final verbatim HTML. Final wording should
-be reviewed for rhythm and length while preserving the facts and link targets.
+- French is the primary public language for La Réunion; every page/section has
+  an equivalent English version.
+- Talk to customers: applications, data, projects, teams and managed operations.
+  Do not make OpenStack, Keystone, Nova or Rust clients the center of the public
+  story.
+- The product is **pre-launch**: never present the Console, offerings, pricing,
+  SLAs, certifications or availability as live.
+- PaaS capabilities are “planned / being defined” until the launch catalog is
+  approved in global Ti Kloud docs.
+- Do not claim latency, availability, sovereignty, cost savings or compliance
+  without evidence/legal review.
+- Calm, clear, concrete tone; no superlatives or marketing jargon.
+- The copy below is a writing brief. Pre-launch/post-launch variants must be
+  prepared and activated together in FR and EN.
 
 ## Navigation
 
-| Element | Label | Target |
+| Element | Label EN | Target |
 |---|---|---|
-| Brand | Tikloud | `/` or top of page |
-| Section link | Clients | `#clients` |
-| Section link | Console | `#console` |
-| Section link | Docs | `#docs` |
-| External action | GitHub | <https://github.com/tikloud> |
+| Brand | Ti Kloud | top / home |
+| Link | Why Ti Kloud | `#why` |
+| Link | Platform | `#platform` (or “Services”) |
+| Link | Console | `#console` |
+| Link | Documentation | `#documentation` |
+| Language | `FR | EN` | language switch preserving section |
+| Action | `Join the launch list` / `Contact us` (pre-launch) · `Open the Console` (post-launch) | real configured destination; console.tikloud.org only once live |
 
-On narrow viewports these collapse into an accessible menu button. The page is
-a single route; section links are in-page anchors except external links.
+On mobile, navigation sits behind an accessible menu button. Language switcher
+stays visible in the header.
 
 ## 1. Hero
 
-**Eyebrow:** `Rust for OpenStack`
+**Eyebrow:** `PaaS cloud · La Réunion`
 
-**Primary heading:** `OpenStack tooling, built in Rust.`
+**Primary heading:** `Managed PaaS cloud, built and operated from La Réunion.`
 
 **Supporting copy:**
 
-> Typed Rust clients for the OpenStack APIs you run, a shared foundation for
-> authentication and sessions, and the design of a Rust-native operations
-> console.
+> Ti Kloud is building a managed PaaS platform to deploy and operate your
+> applications and data close to home, with a French-first experience and local
+> support.
 
-**Primary CTA:** `Explore the clients` → `#clients`
+**Calls to action:**
 
-**Secondary CTA:** `Read the documentation` →
-<https://github.com/tikloud/tikloud#documentation>
+- Primary (pre-launch): `Join the launch list` → real contact/waitlist
+  destination (configure; never show a fake form).
+- Secondary: `Discover the platform` → `#platform`.
+- Post-launch: `Open the Console` → `https://console.tikloud.org` and `Read the
+  documentation` → Ti Kloud docs.
 
-**Tertiary text link:** `View Tikloud on GitHub` →
-<https://github.com/tikloud>
+**Status strip (verified fact):**
 
-**Status strip below the hero (verified facts):**
+`Ti Kloud is in preparation. The Console and service offerings are not yet
+available.`
 
-- OpenStack `2026.2` (Hibiscus) target
-- `14` service clients released
-- `openstack-core v2026.2.0`
-- `tikloud/console`: design phase
+Do not show customer counts, logos or performance figures until real and
+verified.
 
-Do not add a "trusted by" row or usage metrics until there is real, verifiable
-evidence.
+## 2. Why Ti Kloud
 
-## 2. Why Tikloud
+Four short cards.
 
-Four compact value cards. Each card has a short title, two or three lines of
-copy and a relevant link.
+### `Based in La Réunion`
 
-### Typed clients from pinned specs
+> Ti Kloud is designed for organizations and developers in La Réunion and the
+> Indian Ocean: same time zone, same language, a nearby team.
 
-> Generated Rust models and operations come from vendored OpenAPI snapshots.
-> The generator version, spec checksum and generated output are reproducible
-> and checked in CI.
+### `Managed PaaS, not raw infrastructure`
 
-Link: [openstack-rust](https://github.com/tikloud/openstack-rust)
+> Focus on your applications and data. Ti Kloud operates the managed platform
+> underneath; you do not have to run OpenStack or raw cloud infrastructure.
 
-### One shared foundation
+### `French and English`
 
-> `openstack-core` provides sessions, token providers, Keystone catalog
-> discovery, project-scoped endpoint handling and consistent OpenStack errors,
-> so each service client stays small.
+> The site, Console, emails and product documentation are designed in both
+> languages, with French as the default.
 
-Link: [Architecture documentation](https://github.com/tikloud/tikloud/blob/main/docs/architecture.md)
+### `Legible operations`
 
-### Built for maintenance
+> Every deployment or action produces a followable operation and an
+> understandable error with a request ID. Usage and quotas are visible in the
+> Console.
 
-> Weekly spec refresh and core-update workflows open tested pull requests.
-> Dependabot, regeneration drift checks and branch protection keep releases
-> deliberate.
+Do not promise SLAs, numeric latency, certifications or fully local hosting
+without validation in global docs.
 
-Link: [Automation documentation](https://github.com/tikloud/tikloud/blob/main/docs/automation.md)
+## 3. Planned platform / services
 
-### Designed for the Tokio stack
+**Heading:** `What Ti Kloud is building`
 
-> The planned console composes the clients with Tokio, Axum, Topcoat and Toasty
-> for server-rendered UI, typed persistence and background synchronization.
+**Required notice:** `Offerings are being defined — catalog, limits and pricing
+will be announced before launch.`
 
-Link: [Console design](https://github.com/tikloud/console)
+Cards (candidate capabilities, not commercial commitments):
 
-## 3. Supported clients
+- **Applications and containers** — “Deploy and operate your applications in a
+  managed PaaS environment without managing underlying servers.”
+- **Managed databases** — “Use databases provisioned and monitored by Ti Kloud,
+  with connection information available in the Console.”
+- **Organizations and projects** — “Work as a team, isolate environments and
+  track quotas and usage.”
+- **Web Console** — “Manage organizations, projects and resources from
+  `console.tikloud.org`, in French or English.”
 
-**Section heading:** `Clients for the services you run`
+If a capability is dropped before launch, remove the card from both languages
+and metadata. Do not show invented prices, plan names or “Try for free” buttons
+without a product decision.
 
-**Intro copy:**
+## 4. How it works
 
-> Fourteen clients target OpenStack 2026.2. Each release tracks the version of
-> its upstream OpenStack service and is consumed from GitHub tags—not crates.io.
+Four simple steps:
 
-Present as a responsive card grid or table. Each entry shows the service name,
-crate name, current release and a link to the repository.
+1. **Create your Ti Kloud account** and organization.
+2. **Create a project** for your application or team.
+3. **Deploy and configure** applications and databases from the Console.
+4. **Track operations, quotas and usage** in one place.
 
-| Service | Crate | Release | Repository |
-|---|---|---|---|
-| Keystone | `openstack-keystone` | `v30.0.0` | <https://github.com/tikloud/openstack-keystone-rs> |
-| Glance | `openstack-glance` | `v33.0.0` | <https://github.com/tikloud/openstack-glance-rs> |
-| Nova | `openstack-nova` | `v34.1.0` | <https://github.com/tikloud/openstack-nova-rs> |
-| Placement | `openstack-placement` | `v16.0.0` | <https://github.com/tikloud/openstack-placement-rs> |
-| Neutron | `openstack-neutron` | `v29.0.0` | <https://github.com/tikloud/openstack-neutron-rs> |
-| Cinder | `openstack-cinder` | `v29.3.0` | <https://github.com/tikloud/openstack-cinder-rs> |
-| Swift | `openstack-swift` | `v2.38.3` | <https://github.com/tikloud/openstack-swift-rs> |
-| Ironic | `openstack-ironic` | `v39.1.0` | <https://github.com/tikloud/openstack-ironic-rs> |
-| Octavia | `openstack-octavia` | `v19.0.0` | <https://github.com/tikloud/openstack-octavia-rs> |
-| Designate | `openstack-designate` | `v23.0.0` | <https://github.com/tikloud/openstack-designate-rs> |
-| Manila | `openstack-manila` | `v23.0.2` | <https://github.com/tikloud/openstack-manila-rs> |
-| Barbican | `openstack-barbican` | `v23.0.0` | <https://github.com/tikloud/openstack-barbican-rs> |
-| Magnum | `openstack-magnum` | `v23.0.0` | <https://github.com/tikloud/openstack-magnum-rs> |
-| Cyborg | `openstack-cyborg` | `v17.0.1` | <https://github.com/tikloud/openstack-cyborg-rs> |
+Closing line: “Ti Kloud operates the infrastructure; you drive your product.”
 
-**Section footnote:**
+## 5. Console
 
-> Looking for scope, version policy or the OpenStack support matrix?
-> [Read the organization documentation](https://github.com/tikloud/tikloud#documentation).
+**Badge:** `Design phase — not available yet`
 
-If the grid is not data-driven at build time, the maintenance checklist in
-[`maintenance.md`](maintenance.md) must run on every release.
-
-## 4. Quick start
-
-**Section heading:** `Start with a session and a client`
-
-**Intro copy:**
-
-> Add `openstack-core` and the clients you need using pinned GitHub tags. For
-> example, Keystone authentication plus Nova and Glance:
-
-```toml
-[dependencies]
-openstack-core = { git = "https://github.com/tikloud/openstack-rust", tag = "v2026.2.0" }
-openstack-keystone = { git = "https://github.com/tikloud/openstack-keystone-rs", tag = "v30.0.0" }
-openstack-nova = { git = "https://github.com/tikloud/openstack-nova-rs", tag = "v34.1.0" }
-openstack-glance = { git = "https://github.com/tikloud/openstack-glance-rs", tag = "v33.0.0" }
-```
-
-**Optional code detail:** a short authenticated-client sketch may be shown only
-after it is compiled as an example in a client repository or documentation test.
-Until then, link to
-[Keystone usage](https://github.com/tikloud/openstack-keystone-rs#authentication)
-and [openstack-core](https://github.com/tikloud/openstack-rust).
-
-**Supporting links:**
-
-- `How authentication and sessions work` → organization architecture docs
-- `Browse all repositories` → <https://github.com/tikloud>
-
-## 5. Architecture overview
-
-**Section heading:** `Small core, focused clients, one shared session`
-
-A simple three-layer diagram with text equivalents:
-
-1. **Applications** — your service or the planned Tikloud console
-2. **Service clients** — Keystone, Nova, Glance, Neutron, Cinder and others
-3. **`openstack-core`** — session, token provider, catalog, endpoints and errors
-4. **OpenStack APIs** — reached over HTTPS
-
-**Caption:**
-
-> Service clients depend on `openstack-core`, not on each other. Applications
-> can use Keystone authentication or bring their own token provider.
-
-Link: [Architecture in detail](https://github.com/tikloud/tikloud/blob/main/docs/architecture.md)
-
-The diagram must also exist as accessible text/HTML, not only as an image.
-
-## 6. Console teaser
-
-**Section heading:** `A Rust-native console, in design`
-
-Use a clearly marked badge: `Design phase — no application code yet`.
+**Heading:** `Your Ti Kloud workspace`
 
 **Copy:**
 
-> The planned Tikloud console is a Horizon-style interface on top of the
-> existing OpenStack APIs. It uses Topcoat for server-rendered pages, Axum for
-> HTTP and JSON endpoints, Toasty for persistence, and the Tikloud clients for
-> OpenStack access.
->
-> Tokens stay server-side, OpenStack remains authoritative, and Toasty holds
-> local state plus a refreshable inventory cache.
+> The Ti Kloud Console (`console.tikloud.org`) will bring together management of
+> your organizations, members, projects and PaaS resources. It will be available
+> in French and English, with team-oriented flows and clear operation tracking.
+
+**Links (design phase):**
+
+- `Explore the Console design` → <https://github.com/tikloud/console>
+- Only once `console.tikloud.org` is live: primary `Open the Console` button.
+
+Do not show invented screenshots or a “Sign in” button to an unavailable
+Console.
+
+## 6. Developers and documentation
+
+**Heading:** `For technical teams`
+
+**Copy:**
+
+> The Ti Kloud platform is built on open engineering components with OpenStack
+> underneath. Global documentation describes the product, platform, security
+> and technical repositories.
 
 **Links:**
 
-- `Read the console design` → <https://github.com/tikloud/console>
-- `Architecture` → <https://github.com/tikloud/console/blob/main/docs/architecture.md>
-- `Product scope` → <https://github.com/tikloud/console/blob/main/docs/product-scope.md>
+- `Ti Kloud documentation` → <https://github.com/tikloud/tikloud#documentation>
+- `Platform architecture` → <https://github.com/tikloud/tikloud/blob/main/docs/architecture.md>
+- Optional `Ti Kloud on GitHub` → <https://github.com/tikloud>
 
-Do not show screenshots, feature checkmarks or "coming soon" dates; none exist
-yet. If status changes, update this section and the status strip together.
+Do not present the Rust OpenStack clients as the product sold to customers.
 
-## 7. Documentation and links
+## 7. FAQ
 
-A compact link grid:
+- **Where is Ti Kloud based?** In La Réunion. Hosting, backup and data-location
+  details will be published before launch.
+- **Is this OpenStack?** Ti Kloud uses OpenStack internally, but you use a
+  managed PaaS platform: you do not manage OpenStack or its credentials.
+- **What services will be available at launch?** The catalog is being defined;
+  offerings, limits and terms will be announced before opening.
+- **What does it cost?** No pricing is announced yet. Console billing is planned
+  for a later phase.
+- **Which languages are supported?** The site and Console are planned in French
+  (default) and English.
+- **How can I be notified at launch?** Join the launch list / contact us through
+  the destination published on this page once available.
 
-| Link | Target |
-|---|---|
-| Main documentation | <https://github.com/tikloud/tikloud#documentation> |
-| Repository catalog | <https://github.com/tikloud/tikloud/blob/main/docs/repositories.md> |
-| OpenStack support | <https://github.com/tikloud/tikloud/blob/main/docs/openstack-support.md> |
-| Architecture | <https://github.com/tikloud/tikloud/blob/main/docs/architecture.md> |
-| Versioning and releases | <https://github.com/tikloud/tikloud/blob/main/docs/versioning.md> |
-| Development guide | <https://github.com/tikloud/tikloud/blob/main/docs/development.md> |
-| Console design | <https://github.com/tikloud/console#documentation> |
-| All repositories | <https://github.com/tikloud> |
+Every answer must remain true after launch; review the FAQ alongside global docs.
 
-## 8. Footer
+## 8. Contact / launch list
 
-- `© 2026 Tikloud`
-- `Apache-2.0 licensed`
-- `Tikloud is an independent organization and is not an official OpenStack project.`
+- Form: email (+ privacy-policy consent, optional needs/use case) — **only**
+  after the backend and privacy policy exist.
+- Alternative: published contact email address.
+- Bilingual success message and confirmation email.
+- No fake contact database or dummy form.
+
+## 9. Footer
+
+- `© 2026 Ti Kloud`
+- `Ti Kloud is an independent project and is not an official OpenStack project.`
 - `OpenStack is a registered trademark of the OpenInfra Foundation.`
-- Optional: link to the selected repository's `SECURITY.md` and GitHub
-  organization.
+- Links: legal notice, privacy policy, contact, documentation (published before
+  going live).
+- No third-party newsletter/chat/widget at launch.
 
-No newsletter signup, contact form or chat widget in the initial page unless a
-real destination is configured.
+## Metadata and social sharing
 
-## Metadata and social copy
+- **FR title:** `Ti Kloud — Cloud PaaS managé à La Réunion`
+- **FR meta description:** `Ti Kloud prépare un cloud PaaS managé basé à La
+  Réunion : déployez et exploitez vos applications et données, en français et en
+  anglais.`
+- **EN title:** `Ti Kloud — Managed PaaS cloud from La Réunion`
+- **EN meta description:** `Ti Kloud is building a managed PaaS cloud based in
+  La Réunion: deploy and operate your applications and data, in French and
+  English.`
+- **Open Graph:** localized title/description, 1200×630 social image with
+  legible text and alternative, localized canonical URLs and FR/EN `hreflang`.
 
-- **Page title:** `Tikloud — Rust for OpenStack`
-- **Meta description:** `Typed Rust clients, shared authentication and tooling
-  for OpenStack 2026.2, plus the design of a Rust-native console.`
-- **Open Graph title:** `Tikloud — Rust for OpenStack`
-- **Open Graph description:** same as the meta description.
-- **Social image:** to be designed; must not rely on text alone and must stay
-  legible at small sizes.
-- **Canonical URL:** final public origin plus `/`.
+## Pre-launch / post-launch variants
 
-## Calls to action and conversion goals
+| Element | Pre-launch | Post-launch |
+|---|---|---|
+| Primary CTA | `Join the launch list` (only with real destination) | `Open the Console` → `https://console.tikloud.org` |
+| Status strip | “in preparation” | Remove or state actual availability |
+| Console section | Design badge + docs link | Console link + actually available features |
+| Offerings | “being defined” | Real catalog/limits, pricing if announced |
+| Pricing FAQ | “no pricing announced” | Answer aligned with actual offer |
 
-The initial page has no lead capture. Success means a visitor can reach a
-client repository, copy the dependency snippet and find the main documentation
-in one or two clicks.
+## Do not write
 
-Primary actions, in priority order:
-
-1. Explore the supported clients.
-2. Open the documentation.
-3. Visit the GitHub organization.
-
-## Things not to say
-
-- "Production-ready" or "battle-tested" without evidence.
-- "Drop-in replacement" for Horizon, openstacksdk, python clients or any
-  OpenStack service.
-- "Supports every OpenStack API"—coverage is 14 specified services.
-- "Official OpenStack project" or implying endorsement by the OpenInfra
-  Foundation.
-- That the console can be tried or downloaded today.
-- Performance, security certification or compliance claims not backed by
-  published tests.
+- “Certified sovereign cloud”, “100% sovereign” or unsupported sovereignty
+  claims.
+- “GDPR certified”, “ISO 27001”, “HDS”, “SOC 2” without real certification.
+- “Official Horizon alternative”, “official OpenStack project”.
+- “Free”, “unlimited”, “99.99% SLA” or multi-region availability.
+- “OpenStack-compatible API” for the customer offering (the PaaS hides
+  OpenStack).
+- Fictional customer names, testimonials or logos.

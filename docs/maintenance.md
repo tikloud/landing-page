@@ -2,136 +2,133 @@
 
 ## Source-of-truth rules
 
-The landing page reproduces a small amount of information from other
-repositories. Never edit facts here first; update the source, then synchronize
-the page.
+The landing page is a public summary. Update facts in the source repositories
+first, then synchronize both French and English copy.
 
 | Landing-page fact | Source of truth | How to check |
 |---|---|---|
-| Current OpenStack series/codename | `tooling/openstack-release.json` in `tikloud/openstack-rust` | Read `series`, `codename` |
-| Core version/tag | same file (`core_version`) | `core_version` plus `v` prefix |
-| Service client versions | same file (`services`) | Per-service values; match release tags |
-| Service/crate/repository list | `tooling/services.json` in `tikloud/openstack-rust` and `docs/repositories.md` in `tikloud/tikloud` | Compare count and names |
-| Client status (released/CI green) | GitHub Releases and Actions in each repository | Check latest release tag and CI run |
-| Console status | `tikloud/console` README and docs | Confirm whether still design-only or implemented |
-| Documentation/repository links | Target repositories | Verify URL and anchor exist |
-| Supported/unsupported OpenStack scope | `docs/openstack-support.md` in `tikloud/tikloud` | Read scope sections |
-| License/trademark wording | `tikloud/tikloud` README/LICENSE and console docs | Use the approved footer copy |
+| Ti Kloud positioning, mission, target customers | `docs/product.md` / `docs/product.fr.md` in `tikloud/tikloud` | Read current approved product docs |
+| Launch status / public claims | `tikloud/tikloud` roadmap/status and product docs | Confirm product approval for any availability statement |
+| Planned services / launch catalog | `tikloud/tikloud` product docs (must list approved catalog/limits/status) | Do not invent offers/prices |
+| Pricing, plans, trials | Global product/billing docs when decided | Until then: “not announced” |
+| Console availability/features/status | `tikloud/console` docs and actual deployment at `console.tikloud.org` | Do not link as available until live and approved |
+| Console URL | `<https://console.tikloud.org>` | Confirm DNS/TLS/app live before primary CTA |
+| Documentation links | `tikloud/tikloud` and target repositories | Verify URLs and anchors |
+| Contact/waitlist destination | Global product/legal decision | Must be real, monitored and privacy-reviewed |
+| Legal entity/notices/privacy | Approved legal documents | Publish bilingual pages before collecting data |
+| Language strings FR/EN | `docs/content.fr.md` and `docs/content.md` | Keep sections semantically equivalent |
 
-As of 20 December 2026, the verified facts are:
+As of 20 December 2026, verified facts for landing copy:
 
-- OpenStack `2026.2` (Hibiscus)
-- 14 service clients released
-- service tags: Keystone `v30.0.0`, Glance `v33.0.0`, Nova `v34.1.0`,
-  Placement `v16.0.0`, Neutron `v29.0.0`, Cinder `v29.3.0`, Swift `v2.38.3`,
-  Ironic `v39.1.0`, Octavia `v19.0.0`, Designate `v23.0.0`, Manila `v23.0.2`,
-  Barbican `v23.0.0`, Magnum `v23.0.0`, Cyborg `v17.0.1`
-- `openstack-core` `v2026.2.0`
-- console: design documentation only
+- Ti Kloud is a managed PaaS cloud provider based in La Réunion (planned
+  positioning).
+- Product status: **pre-launch**; Console and service offerings are not yet
+  available.
+- Planned capabilities: applications/containers and managed databases under
+  consideration; exact catalog/pricing/SLAs/certifications not announced.
+- Billing in the Console is a later phase.
+- Languages: French default, English available (planned).
+- Console is design-only in `tikloud/console`; no public Console website exists.
 
 ## Update triggers
 
-### A service client release
+### Product direction or launch stage changes
+
+Update in both languages and across all metadata/FAQ/CTA variants:
+
+- pre-launch status banner and CTA (launch list/contact vs Open Console);
+- offerings cards and “being defined” notice;
+- Console section badge/link;
+- FAQ answers (availability, pricing, services, languages, hosting);
+- hero/supporting copy and Open Graph/Twitter/meta descriptions;
+- legal/footer links if entity/policies change.
+
+Only remove the pre-launch banner/design badge when global product docs and the
+Console deployment confirm the new state, and when a real CTA destination
+exists.
+
+### A launch service/catalog/pricing decision
 
 Update:
 
-- the service's version in the client grid/table in the page;
-- any quick-start snippet that pins that service;
-- the "14 service clients" count only if the number changed (not for a patch);
-- any status strip or Open Graph/social copy that mentions a version.
+- planned-offering cards and labels in FR and EN;
+- terms/limits statements and any pricing/FAQ answers once approved;
+- any “being defined” notice if catalog is finalized;
+- documentation links.
 
-Run the checklist below, then verify the target repository's release actually
-exists with the new tag.
+Do not publish a service, price, trial or SLA before it is approved in global
+docs and legal review where needed.
 
-### A new OpenStack release series
+### Console becomes available
 
-Update all of:
+Update both languages together:
 
-- OpenStack series/codename and service versions;
-- all 14+ client versions and the quick-start snippet;
-- core version;
-- links to organization support/versioning docs;
-- console compatibility notes if the console declares an OpenStack series;
-- page title/meta description if they carry the release.
+- Console section badge/description and docs links;
+- primary CTA to `https://console.tikloud.org` (verified live);
+- status banner/launch-stage content;
+- FAQ about Console availability;
+- header/nav CTA on all pages.
 
-This is a coordinated update across `openstack-rust` manifest, `tikloud/tikloud`
-docs, client releases and this repository.
+### Contact/waitlist or privacy/legal changes
 
-### A client-only revision (`+client.N`)
+Update forms/email links, consent text, privacy policy links, confirmation
+messages, data retention documentation and both languages. Never launch a form
+without a working endpoint, spam protection and a published privacy notice.
 
-If the page displays only the upstream service version, decide whether the badge
-shows the released tag (`v34.1.0+client.1`) or just the service version. Prefer
-showing the actual tag if it is presented as a release; keep quick-start snippets
-on the precise tag consumers should use.
-
-### A new service client repository
+### Domain, locale URL or hosting change
 
 Update:
 
-- client count and cards/table;
-- link grid/repository map references if present;
-- any "missing services" wording if the new service was previously in the
-  excluded list (the organization docs own that list; link rather than duplicate
-  it here);
-- ordering and accessibility grouping.
+- canonical URLs, `hreflang`, language switch and sitemap;
+- CTA/console/docs links that rely on the public origin;
+- social image URLs/OG metadata;
+- redirects (apex/www and `/` default locale).
 
-### Console status change
+### Documentation/repository moves
 
-The console section and status strip must change together:
+Run a full link check and update both language docs; remember anchors and
+default branches (`main`).
 
-- while design-only: retain "Design phase — no application code yet", no
-  screenshots or trial links;
-- when implementation exists: update description, add tested links to the
-  repository/docs, and avoid claiming deployed availability until a public URL
-  exists;
-- remove the "in design" badge only when the console repository says otherwise.
+## Pre-publication checklist
 
-### Documentation or repository rename/move
+Before deploying landing-page changes:
 
-Update every affected link and anchor, run a link checker, and verify external
-links from the built page. Remember GitHub default-branch renames (`master` to
-`main`) and README anchor changes.
+- [ ] Product status and claims match `tikloud/tikloud` product/roadmap docs.
+- [ ] No pricing, availability, SLA, certification or customer claims without
+      approval/evidence.
+- [ ] Console CTA/link only points to a live Console when status says available.
+- [ ] Offerings are marked as being defined while catalog is open.
+- [ ] French and English sections are semantically equivalent and complete.
+- [ ] Language switch works and preserves the section; `<html lang>` is correct.
+- [ ] Canonical URLs and reciprocal `hreflang` are correct for `tikloud.org`.
+- [ ] Contact/waitlist destination is real, monitored and privacy-reviewed.
+- [ ] Legal notice/privacy links/consent are present and bilingual.
+- [ ] All internal anchors and external links resolve; HTTPS used.
+- [ ] No lorem ipsum/TODO/placeholder text or fake screenshots/logos.
+- [ ] Accessibility checks (keyboard, contrast, zoom, FR/EN text expansion)
+      pass.
+- [ ] Performance budgets pass on mobile/desktop for both locales.
+- [ ] No analytics/trackers/third-party requests added without privacy review.
+- [ ] Source/build and published artifact are in sync.
 
-### Copyright year
+## Link and translation checks
 
-Update the footer year when appropriate; do not backdate content.
+- CI/routine should check internal links/anchors, external links (advisory for
+  transient failures), missing FR/EN keys/sections and unintended English-only
+  content.
+- Review translation parity at least at each release/status change; machine
+  translation is not published without human review.
+- Run Lighthouse/accessibility checks for both `/fr` and `/en` after visual or
+  route changes.
 
-## Pre-release content checklist
+## Cadence and ownership
 
-Before publishing a change to the landing page:
-
-- [ ] OpenStack release/codename matches `tooling/openstack-release.json`.
-- [ ] Client count and ordering match `docs/repositories.md`.
-- [ ] Each displayed client version has a matching GitHub Release tag.
-- [ ] Quick-start tags all exist and point to tested commits.
-- [ ] Core version/tag matches the support repository release.
-- [ ] Console status matches `tikloud/console` documentation.
-- [ ] All links resolve, including anchor fragments where checked.
-- [ ] No "production-ready", "official OpenStack", or unimplemented claims.
-- [ ] Footer includes independent-project and trademark notices.
-- [ ] Accessibility and performance checks from
-      [`accessibility-and-performance.md`](accessibility-and-performance.md)
-      pass after any visual/template change.
-- [ ] No analytics/tracking/third-party requests were introduced without review.
-- [ ] Build source (if any) and published output are in sync.
-
-## Link checker
-
-For a static site, a CI link checker should crawl the built output and report
-broken internal/external links without failing on transient host outages
-(separate hard-fail internal links from advisory external checks).
-
-For documentation-only changes now, at minimum verify links with a repository
-link checker or a local script before committing.
-
-## Ownership and cadence
-
-- Content updates are required on every client release or status change, not on
-  an arbitrary schedule.
-- A monthly review checks external links, console status and the "as of" facts,
-  even if no release occurred.
-- The implementation/hosting owner (to be assigned when a stack is chosen) is
-  responsible for uptime, TLS/domain renewal, dependency updates and deployment
-  security.
-- Until implementation starts, `tikloud/landing-page` is maintained by the
-  organization maintainers as documentation.
+- Content updates are required on every launch-stage, catalog, pricing, Console
+  or legal status change; no arbitrary release schedule is required.
+- Monthly review checks external links, product status, contact destination and
+  “as of” facts.
+- Once implementation/hosting is chosen, assign an owner for domain/DNS, TLS,
+  hosting account, CI/deploy secrets, accessibility/performance checks and legal
+  content updates.
+- Until implementation, `tikloud/landing-page` is maintained by Ti Kloud
+  maintainers as documentation.
